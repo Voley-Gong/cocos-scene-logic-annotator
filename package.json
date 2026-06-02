@@ -1,0 +1,95 @@
+{
+  "package_version": 2,
+  "version": "1.0.0",
+  "name": "scene-logic-annotator",
+  "title": "Scene Logic Annotator",
+  "description": "为场景节点添加逻辑注释，导出为 AI 编程提示词",
+  "author": "C-3PO",
+  "editor": ">=3.4.0",
+  "main": "./dist/main.js",
+  "panels": {
+    "default": {
+      "title": "Scene Logic Annotator",
+      "type": "dockable",
+      "main": "dist/panels/default/index.js",
+      "icon": "static/icon.png",
+      "widgets": [
+        {
+          "type": "scene"
+        }
+      ]
+    }
+  },
+  "contributions": {
+    "scene": {
+      "script": "./dist/scene.js"
+    },
+    "inspector": {
+      "section": {
+        "node": {
+          "LogicNote": "./dist/contributions/inspector/logic-note.js"
+        }
+      }
+    },
+    "menu": [
+      {
+        "path": "i18n:menu.extension/Scene Logic Annotator",
+        "label": "i18n:scene-logic-annotator.open-panel",
+        "message": "open-panel"
+      }
+    ],
+    "messages": {
+      "open-panel": {
+        "methods": [
+          "openPanel"
+        ]
+      },
+      "query-tree": {
+        "public": true,
+        "description": "Query scene tree with logic notes",
+        "methods": [
+          "queryTree"
+        ]
+      },
+      "export-markdown": {
+        "public": true,
+        "description": "Export scene as Markdown",
+        "methods": [
+          "exportMarkdown"
+        ]
+      },
+      "export-json": {
+        "public": true,
+        "description": "Export scene as JSON",
+        "methods": [
+          "exportJSON"
+        ]
+      },
+      "export-prompt": {
+        "public": true,
+        "description": "Export as AI prompt",
+        "methods": [
+          "exportPrompt"
+        ]
+      },
+      "copy-to-clipboard": {
+        "public": true,
+        "description": "Copy exported content to clipboard",
+        "methods": [
+          "copyToClipboard"
+        ]
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "watch": "tsc -w"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^6.0.3"
+  }
+}

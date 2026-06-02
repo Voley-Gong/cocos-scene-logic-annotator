@@ -1,0 +1,323 @@
+/* ─── Base Reset & Variables ────────────────────────────── */
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --bg-hover: #3d3d40;
+  --text-primary: #cccccc;
+  --text-secondary: #858585;
+  --text-accent: #4fc1ff;
+  --border-color: #3d3d40;
+  --accent-blue: #0078d4;
+  --accent-green: #4ec9b0;
+  --accent-orange: #dcdcaa;
+  --accent-red: #f44747;
+  --priority-1: #888;
+  --priority-2: #4ec9b0;
+  --priority-3: #dcdcaa;
+  --priority-4: #ce9178;
+  --priority-5: #f44747;
+  --scrollbar-bg: #1e1e1e;
+  --scrollbar-thumb: #424242;
+  --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ─── Main Container ──────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ─── Toolbar ─────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  min-height: 36px;
+  flex-shrink: 0;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── Buttons ─────────────────────────────────────────── */
+.btn {
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-secondary);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1a8ae8;
+  border-color: #1a8ae8;
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+}
+
+/* ─── Select ──────────────────────────────────────────── */
+.format-select {
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.format-select:focus {
+  border-color: var(--accent-blue);
+}
+
+/* ─── Status Bar ──────────────────────────────────────── */
+.status-bar {
+  padding: 2px 12px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ─── Content Area (Split Pane) ───────────────────────── */
+.content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.tree-panel,
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.tree-panel {
+  width: 45%;
+  min-width: 200px;
+  border-right: 1px solid var(--border-color);
+}
+
+.preview-panel {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ─── Resizer ─────────────────────────────────────────── */
+.resizer {
+  width: 4px;
+  background: transparent;
+  cursor: col-resize;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.resizer:hover,
+.resizer.active {
+  background: var(--accent-blue);
+}
+
+/* ─── Panel Header ────────────────────────────────────── */
+.panel-header {
+  padding: 6px 10px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+/* ─── Tree View ───────────────────────────────────────── */
+.tree-view {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+  background: var(--bg-primary);
+}
+
+.tree-view::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tree-view::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+.tree-view::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* ─── Tree Node ───────────────────────────────────────── */
+.tree-node {
+  user-select: none;
+}
+
+.tree-node-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-node-header:hover {
+  background: var(--bg-hover);
+}
+
+.tree-node-header.has-note {
+  color: var(--accent-green);
+}
+
+.toggle-icon {
+  font-size: 10px;
+  width: 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.note-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.node-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inactive-icon {
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+.priority-badge {
+  font-size: 10px;
+  padding: 0 4px;
+  border-radius: 2px;
+  margin-left: auto;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.priority-1 { background: rgba(136, 136, 136, 0.2); color: var(--priority-1); }
+.priority-2 { background: rgba(78, 201, 176, 0.15); color: var(--priority-2); }
+.priority-3 { background: rgba(220, 220, 170, 0.15); color: var(--priority-3); }
+.priority-4 { background: rgba(206, 145, 120, 0.15); color: var(--priority-4); }
+.priority-5 { background: rgba(244, 71, 71, 0.15); color: var(--priority-5); }
+
+/* ─── Tree Children ───────────────────────────────────── */
+.tree-children {
+  display: none;
+}
+
+.tree-children.expanded {
+  display: block;
+}
+
+/* ─── Preview Area ────────────────────────────────────── */
+.preview-text {
+  flex: 1;
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  resize: none;
+  overflow: auto;
+}
+
+.preview-text::-webkit-scrollbar {
+  width: 8px;
+}
+
+.preview-text::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+.preview-text::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* ─── Empty States ────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty-state.error {
+  color: var(--accent-red);
+}
